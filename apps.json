@@ -327,6 +327,31 @@
       "updatedAt": "2026-11-30T14:00:00+09:00",
       "icon": "https://tarrypotter.github.io/burger-sim/icons/icon-192.png",
       "thumbnail": "https://tarrypotter.github.io/burger-sim/icons/icon-512.png"
+    },
+    {
+      "id": "albajangbu",
+      "name": "알바장부",
+      "subtitle": "투잡 월급 계산 · 출퇴근 도장 · 퇴사 처리",
+      "description": "BAZE로 다시 만든 알바로그 버전. 알바마다 시급·주휴·공제(3.3%·4대보험·고용보험만)·휴게·월급날을 적으면 이번 달 예상 실수령과 월급날 D-day가 나오고, 출근·퇴근 도장으로 근무를 기록합니다. 달력 근무기록, 주휴수당 주별 보기, 퇴사 처리와 백업까지 단일 index.html에 담았고 기록은 브라우저 localStorage에만 저장합니다.",
+      "categoryId": "lifestyle",
+      "tags": [
+        "알바",
+        "급여",
+        "출퇴근",
+        "PWA",
+        "BAZE"
+      ],
+      "version": "1.0.0",
+      "sourceType": "url",
+      "launchUrl": "https://albajangbu.albajangbu-xh16.workers.dev/",
+      "launchMode": "newtab",
+      "isPublished": true,
+      "isFeatured": false,
+      "sortOrder": 15,
+      "createdAt": "2026-11-30T14:20:00+09:00",
+      "updatedAt": "2026-11-30T14:20:00+09:00",
+      "icon": "https://albajangbu.albajangbu-xh16.workers.dev/icon-192.png",
+      "thumbnail": "https://albajangbu.albajangbu-xh16.workers.dev/icon-512.png"
     }
   ],
   "categories": [
@@ -363,5 +388,5 @@
   ],
   "notices": [],
   "settings": {},
-  "generatedAt": "2026-11-30T14:00:00+09:00"
+  "generatedAt": "2026-11-30T14:20:00+09:00"
 }
