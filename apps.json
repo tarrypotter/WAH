@@ -324,7 +324,9 @@
       "isFeatured": false,
       "sortOrder": 14,
       "createdAt": "2026-11-30T14:00:00+09:00",
-      "updatedAt": "2026-11-30T14:00:00+09:00"
+      "updatedAt": "2026-11-30T14:00:00+09:00",
+      "icon": "https://tarrypotter.github.io/burger-sim/icons/icon-192.png",
+      "thumbnail": "https://tarrypotter.github.io/burger-sim/icons/icon-512.png"
     }
   ],
   "categories": [
