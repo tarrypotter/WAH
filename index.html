@@ -172,7 +172,7 @@ select.in{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50
 .tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 12px}
 .tools .count{font-size:14px;color:var(--ink-2);font-weight:600}
 .tools select.in{width:auto;min-height:44px;padding-top:6px;padding-bottom:6px}
-.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 12px}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:18px 12px}
 .app-grid.is-list{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
 .app-card{position:relative;min-width:0;content-visibility:auto;contain-intrinsic-size:auto 210px}
 .app-card>a{display:block}
@@ -395,9 +395,7 @@ body.pal-open{overflow:hidden}
 .app-card .info{padding:7px 2px 0;gap:7px}
 .app-card h3{font-size:14.5px;line-height:1.3}
 .app-card .txt p{font-size:12.5px;margin-top:1px;color:var(--ink-3)}
-.app-card .meta{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:11px;color:var(--ink-3);font-weight:600;min-width:0}
-.app-card .meta span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.app-card .meta .dot{opacity:.5}
+.app-card .meta{margin-top:3px;font-size:11px;color:var(--ink-3);font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .app-card .cover{aspect-ratio:4/3}
 .cover-type-tag{position:absolute;top:8px;left:8px;font-size:9.5px;letter-spacing:.02em}
 .is-list .app-card .meta{margin-top:2px}
@@ -1640,14 +1638,14 @@ const cardHTML = item => {
     if (!isFinite(d)) return '';
     return daysSince(item.createdAt) <= CONFIG.NEW_DAYS ? '신규' : d <= CONFIG.NEW_DAYS ? '업데이트' : '';
   })();
-  const meta = [cat, ver, fresh].filter(Boolean).map((t, i) => `${i ? '<span class="dot">·</span>' : ''}<span>${esc(t)}</span>`).join('');
+  const meta = [cat, ver, fresh].filter(Boolean).join(' · ');
   const cover = (isLab || isMini)
     ? `<div class="cover ${typeCls}-card-cover" style="--card-color:${item.color || (isLab ? '#4b68ed' : '#e2675a')}"><div class="${typeCls}-cover-bubble">${item.emoji}</div><span class="cover-type-tag">${kind}</span></div>`
     : `<div class="cover-wrap">${imgTag(item, 'thumb', 'cover')}<span class="cover-type-tag">${kind}</span></div>`;
   const icon = (isLab || isMini)
     ? `<span class="ico ${typeCls}-card-ico" style="background:${item.color || (isLab ? '#4b68ed' : '#e2675a')}">${item.emoji}</span>`
     : imgTag(item, 'icon', 'ico');
-  return `<article class="app-card app-card-${typeCls}" data-type="${typeCls}"><a href="${href}" data-nav aria-label="${esc(item.name)} 상세 열기">${cover}<div class="info">${icon}<div class="txt"><h3>${esc(item.name)}</h3><p>${esc(item.subtitle || item.desc || item.description || '')}</p><div class="meta">${meta}</div></div></div></a><button class="fav-btn" type="button" data-act="fav" data-id="${esc(key)}" data-fav="${esc(key)}" aria-pressed="${on}" aria-label="${on ? '즐겨찾기 해제' : '즐겨찾기 추가'}">${ic('heart')}</button></article>`;
+  return `<article class="app-card app-card-${typeCls}" data-type="${typeCls}"><a href="${href}" data-nav aria-label="${esc(item.name)} 상세 열기">${cover}<div class="info">${icon}<div class="txt"><h3>${esc(item.name)}</h3><p>${esc(item.subtitle || item.desc || item.description || '')}</p><div class="meta">${esc(meta)}</div></div></div></a><button class="fav-btn" type="button" data-act="fav" data-id="${esc(key)}" data-fav="${esc(key)}" aria-pressed="${on}" aria-label="${on ? '즐겨찾기 해제' : '즐겨찾기 추가'}">${ic('heart')}</button></article>`;
 };
 const tileHTML = a => `<a class="tile" href="#/app/${esc(a.id)}" data-nav>${imgTag(a, 'icon', '')}<b>${esc(a.name)}</b><span>${esc(Repo.cat(a.categoryId)?.name || a.subtitle)}</span></a>`;
 const ORB = `<svg class="orb" viewBox="0 0 92 92" aria-hidden="true"><ellipse cx="46" cy="46" rx="42" ry="16" fill="none" stroke="var(--line)" stroke-width="3" transform="rotate(-28 46 46)"/><circle cx="46" cy="46" r="17" fill="var(--surface-2)"/></svg>`;
